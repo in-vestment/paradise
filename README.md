@@ -76,8 +76,6 @@ npm run preview
 | [src/styles/](src/styles/) | Shared design tokens (`tokens.css`) and global base/typography styles (`globals.css`). |
 | [scripts/](scripts/) | Post-build legacy URL redirects (`postbuild-legacy-redirects.mjs`), export verifier (`verify-export.mjs`), and local preview server (`preview-out.mjs`). |
 
-[UPDATE_GUIDE.md](UPDATE_GUIDE.md) and [VALIDATION.md](VALIDATION.md) are retained as historical context from the earlier Jekyll homepage update.
-
 ---
 
 ## 3. Authoring Content (No React Code Changes Needed)
