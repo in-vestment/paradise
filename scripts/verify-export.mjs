@@ -38,7 +38,7 @@ for (const relPath of REQUIRED_FILES) {
   }
 }
 
-// Verify CNAME content matches root CNAME if present.
+// Verify exported CNAME matches custom domain.
 const outCnamePath = path.join(OUT_DIR, "CNAME");
 if (fs.existsSync(outCnamePath)) {
   const cname = fs.readFileSync(outCnamePath, "utf8").trim();

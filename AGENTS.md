@@ -34,7 +34,7 @@
 - Keep changes small, focused, and reviewable.
 - Do not modify unrelated files.
 - Do not rewrite working functionality unnecessarily.
-- Do not alter domain (`CNAME`, `public/CNAME`), DNS, hosting, or deployment configuration without approval.
+- Do not alter domain (`public/CNAME`), DNS, hosting, or deployment configuration without approval.
 - Do not modify `package-lock.json` outside approved dependency work.
 - Preserve accessibility and responsive behavior.
 

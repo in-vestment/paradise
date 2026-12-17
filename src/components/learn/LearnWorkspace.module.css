@@ -3,7 +3,6 @@
   --learn-navy: #0c1d3a;
   --learn-muted: #596985;
   --learn-line: #e3eaf3;
-  --learn-soft: #f5f8fc;
   background: #f8fafc;
   min-height: calc(100vh - var(--header-height));
   color: var(--learn-navy);
