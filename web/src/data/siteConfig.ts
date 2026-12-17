@@ -1,12 +1,12 @@
+import { strings } from "./strings";
+
 export const siteConfig = {
-  name: "in.vestment",
-  brandPrefix: "vestment",
-  brandSuffix: ".in",
+  name: strings.site.name,
+  brandPrefix: strings.site.brandPrefix,
+  brandSuffix: strings.site.brandSuffix,
   url: "https://vestment.in",
   email: "mail.vestment.in@gmail.com",
-  defaultDescription:
-    "Investing begins with the life your money needs to support. Clear ideas, thoughtful decisions, and a lifetime in view.",
-  disclaimer:
-    "For financial education. Content does not constitute personalised investment advice. Investments involve risk.",
-  copyrightOwner: "Vestment",
+  defaultDescription: strings.site.defaultDescription,
+  disclaimer: strings.site.disclaimer,
+  copyrightOwner: strings.site.copyrightOwner,
 } as const;
