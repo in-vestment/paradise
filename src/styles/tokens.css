@@ -1,0 +1,17 @@
+/* Shared design tokens for vestment.in */
+:root {
+  --ink: #18283f;
+  --blue: #2769ef;
+  --muted: #647184;
+  --wash: #f6f8fb;
+  --line: #e4eaf1;
+  --page: 1140px;
+  --header-bar-height: 77px;
+  --header-height: var(--header-bar-height);
+}
+
+@media (max-width: 759px) {
+  :root {
+    --header-bar-height: 67px;
+  }
+}
