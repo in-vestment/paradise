@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PageShell } from "@/components/layout/PageShell";
+import { ProseArticle } from "@/components/layout/ProseArticle";
+import { getAllPosts } from "@/lib/posts";
+
+export const metadata: Metadata = {
+  title: "Blog",
+  description: "Articles and essays on thoughtful investing from vestment.in.",
+  alternates: {
+    canonical: "/blog/",
+  },
+};
+
+export default function BlogIndexPage() {
+  const posts = getAllPosts();
+
+  return (
+    <PageShell>
+      <ProseArticle title="Blog">
+        <h2 id="blog-posts">Blog Posts</h2>
+        <ul>
+          {posts.map((post) => (
+            <li key={post.slug}>
+              <span className="post-meta">{post.dateFormatted}</span> -{" "}
+              <Link className="post-link" href={post.url}>
+                {post.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </ProseArticle>
+    </PageShell>
+  );
+}
