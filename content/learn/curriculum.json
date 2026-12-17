@@ -1,0 +1,46 @@
+{
+  "sectionLabels": [
+    "Overview",
+    "The Problem",
+    "The Principle",
+    "Practical Application",
+    "Key Takeaways"
+  ],
+  "groups": [
+    {
+      "name": "Foundations",
+      "items": [
+        { "id": "why-invest", "name": "Why Invest?", "icon": "♧" },
+        { "id": "savings-vs-investing", "name": "Savings vs Investing", "icon": "♧" },
+        { "id": "financial-goals", "name": "Financial Goals", "icon": "◎" },
+        { "id": "life-stages", "name": "Life Stages", "icon": "♧" },
+        { "id": "indian-context", "name": "Indian Context", "icon": "◇" }
+      ]
+    },
+    {
+      "name": "Portfolio Design",
+      "items": [
+        { "id": "asset-allocation", "name": "Asset Allocation", "icon": "◴" },
+        { "id": "diversification", "name": "Diversification", "icon": "▱" },
+        { "id": "portfolio-construction", "name": "Portfolio Construction", "icon": "▦" },
+        { "id": "rebalancing", "name": "Rebalancing", "icon": "⟳" }
+      ]
+    },
+    {
+      "name": "Risk Management",
+      "items": [
+        { "id": "risk-volatility", "name": "Risk and Volatility", "icon": "⌁" },
+        { "id": "market-cycles", "name": "Market Cycles", "icon": "▥" },
+        { "id": "behaviour-discipline", "name": "Behaviour and Discipline", "icon": "♧" }
+      ]
+    },
+    {
+      "name": "Practical Guide",
+      "items": [
+        { "id": "getting-started", "name": "Getting Started", "icon": "▷" },
+        { "id": "common-mistakes", "name": "Common Mistakes", "icon": "⚠" },
+        { "id": "tools-resources", "name": "Tools and Resources", "icon": "⚒" }
+      ]
+    }
+  ]
+}
