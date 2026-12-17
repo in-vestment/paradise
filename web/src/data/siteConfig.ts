@@ -1,12 +1,13 @@
 import { strings } from "./strings";
 
 export const siteConfig = {
-  name: strings.site.name,
-  brandPrefix: strings.site.brandPrefix,
-  brandSuffix: strings.site.brandSuffix,
+  name: "in.vestment",
+  brandPrefix: "vestment",
+  brandSuffix: ".in",
+  brandDisplay: "vestment.in",
   url: "https://vestment.in",
   email: "mail.vestment.in@gmail.com",
+  copyrightOwner: "Vestment",
   defaultDescription: strings.site.defaultDescription,
   disclaimer: strings.site.disclaimer,
-  copyrightOwner: strings.site.copyrightOwner,
 } as const;

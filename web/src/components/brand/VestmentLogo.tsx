@@ -1,4 +1,5 @@
 import { siteConfig } from "@/data/siteConfig";
+import { strings } from "@/data/strings";
 import { VestmentMark } from "./VestmentMark";
 import styles from "./VestmentLogo.module.css";
 
@@ -22,9 +23,7 @@ export function VestmentLogo({
           <span>{siteConfig.brandSuffix}</span>
         </span>
         <span className={styles.divider} aria-hidden="true" />
-        <p className={styles.tagline}>
-          Clear ideas. Thoughtful decisions. A lifetime in view.
-        </p>
+        <p className={styles.tagline}>{strings.site.tagline}</p>
       </div>
     );
   }

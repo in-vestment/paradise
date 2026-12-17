@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { siteConfig } from "@/data/siteConfig";
+import { formatString, strings } from "@/data/strings";
 import type { LearnCurriculumData, LearnLesson } from "@/lib/learn";
 import { LearnSidebar } from "./LearnSidebar";
 import { LessonTabs } from "./LessonTabs";
@@ -127,20 +129,23 @@ export function LearnWorkspace({ curriculum }: LearnWorkspaceProps) {
             aria-controls="sidebar"
             onClick={openDrawer}
           >
-            <span>☰ &nbsp; Browse lessons</span>
+            <span>☰ &nbsp; {strings.learn.browseLessons}</span>
             <span>{activeLesson.name} ▾</span>
           </button>
 
           <div className={styles.crumb}>
             <Link href="/learn/" onClick={() => selectLesson(lessons[0].id)}>
-              Learn
+              {strings.learn.breadcrumbRoot}
             </Link>
             <span aria-hidden="true">›</span>
             <span>{activeLesson.group}</span>
             <span aria-hidden="true">›</span>
             <span>{activeLesson.name}</span>
             <span className={styles.pill}>
-              Lesson {activeIndex + 1} of {lessons.length}
+              {formatString(strings.learn.lessonCounter, {
+                current: activeIndex + 1,
+                total: lessons.length,
+              })}
             </span>
           </div>
 
@@ -170,7 +175,7 @@ export function LearnWorkspace({ curriculum }: LearnWorkspaceProps) {
                 }
               }}
             >
-              ← Previous
+              <span aria-hidden="true">←</span> {strings.learn.previousLesson}
             </button>
             <button
               type="button"
@@ -181,14 +186,11 @@ export function LearnWorkspace({ curriculum }: LearnWorkspaceProps) {
                 }
               }}
             >
-              Next →
+              {strings.learn.nextLesson} <span aria-hidden="true">→</span>
             </button>
           </div>
 
-          <p className={styles.disclaimer}>
-            Educational content only. Nothing here constitutes personalized
-            investment advice or a promise of returns.
-          </p>
+          <p className={styles.disclaimer}>{siteConfig.disclaimer}</p>
         </article>
       </main>
     </div>

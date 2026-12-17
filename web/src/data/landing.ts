@@ -72,50 +72,60 @@ export const heroGoals: readonly HeroGoal[] = [
 
 export const introSectionData = {
   eyebrow: strings.landing.intro.eyebrow,
-  headingLines: strings.landing.intro.heading as [string, string],
+  headingLines: strings.landing.intro.heading,
   body: strings.landing.intro.body,
   ctaLabel: strings.landing.intro.cta,
   ctaHref: "/start-here/",
+} as const;
+
+export const exploreSectionData = {
+  headingLines: strings.landing.explore.heading,
 } as const;
 
 export const exploreTopics: readonly ExploreTopic[] = [
   {
     id: "investing-basics",
     symbol: "↗",
-    title: strings.landing.explore.basics.title,
-    summary: strings.landing.explore.basics.summary,
-    detail: strings.landing.explore.basics.detail,
-    linkLabel: strings.landing.explore.basics.link,
+    title: strings.landing.explore.topics.basics.title,
+    summary: strings.landing.explore.topics.basics.summary,
+    detail: strings.landing.explore.topics.basics.detail,
+    linkLabel: strings.landing.explore.topics.basics.link,
     linkHref: "/start-here/",
   },
   {
     id: "building-a-portfolio",
     symbol: "▤",
-    title: strings.landing.explore.portfolio.title,
-    summary: strings.landing.explore.portfolio.summary,
-    detail: strings.landing.explore.portfolio.detail,
-    linkLabel: strings.landing.explore.portfolio.link,
+    title: strings.landing.explore.topics.portfolio.title,
+    summary: strings.landing.explore.topics.portfolio.summary,
+    detail: strings.landing.explore.topics.portfolio.detail,
+    linkLabel: strings.landing.explore.topics.portfolio.link,
     linkHref: "/blog/",
   },
   {
     id: "financial-goals",
     symbol: "⚑",
-    title: strings.landing.explore.goals.title,
-    summary: strings.landing.explore.goals.summary,
-    detail: strings.landing.explore.goals.detail,
-    linkLabel: strings.landing.explore.goals.link,
+    title: strings.landing.explore.topics.goals.title,
+    summary: strings.landing.explore.topics.goals.summary,
+    detail: strings.landing.explore.topics.goals.detail,
+    linkLabel: strings.landing.explore.topics.goals.link,
     linkHref: "/start-here/",
   },
   {
     id: "understanding-risk",
     symbol: "◇",
-    title: strings.landing.explore.risk.title,
-    summary: strings.landing.explore.risk.summary,
-    detail: strings.landing.explore.risk.detail,
-    linkLabel: strings.landing.explore.risk.link,
+    title: strings.landing.explore.topics.risk.title,
+    summary: strings.landing.explore.topics.risk.summary,
+    detail: strings.landing.explore.topics.risk.detail,
+    linkLabel: strings.landing.explore.topics.risk.link,
     linkHref: "/start-here/",
   },
 ];
+
+export const latestArticlesSectionData = {
+  heading: strings.landing.articles.heading,
+  allBlogsLabel: strings.landing.articles.allBlogsCta,
+  allBlogsHref: "/blog/",
+} as const;
 
 export const introductionCardData = {
   eyebrow: strings.landing.introCard.eyebrow,
@@ -127,6 +137,6 @@ export const introductionCardData = {
 
 export const perspectiveSectionData = {
   eyebrow: strings.landing.perspective.eyebrow,
-  headingLines: strings.landing.perspective.heading as [string, string],
+  headingLines: strings.landing.perspective.heading,
   body: strings.landing.perspective.body,
 } as const;

@@ -6,10 +6,11 @@ import { LatestArticles } from "@/components/landing/LatestArticles";
 import { PerspectiveBanner } from "@/components/landing/PerspectiveBanner";
 import { PageShell } from "@/components/layout/PageShell";
 import { siteConfig } from "@/data/siteConfig";
+import { strings } from "@/data/strings";
 import { getAllPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
-  title: `Home | ${siteConfig.name}`,
+  title: `${strings.pages.home.title} | ${siteConfig.name}`,
   description: siteConfig.defaultDescription,
   alternates: {
     canonical: "/",

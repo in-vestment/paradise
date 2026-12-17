@@ -2,13 +2,14 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { siteConfig } from "@/data/siteConfig";
+import { strings } from "@/data/strings";
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `Home | ${siteConfig.name}`,
+    default: `${strings.pages.home.title} | ${siteConfig.name}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.defaultDescription,
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
     <html lang="en" data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#main-content">
-          Skip to content
+          {strings.a11y.skipToContent}
         </a>
         <SiteHeader />
         {children}

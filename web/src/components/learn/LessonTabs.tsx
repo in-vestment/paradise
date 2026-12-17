@@ -1,3 +1,4 @@
+import { strings } from "@/data/strings";
 import type { LearnLesson } from "@/lib/learn";
 import styles from "./LearnWorkspace.module.css";
 
@@ -18,7 +19,11 @@ export function LessonTabs({
 
   return (
     <div className={styles.sections}>
-      <div className={styles.tabs} role="tablist" aria-label="Lesson sections">
+      <div
+        className={styles.tabs}
+        role="tablist"
+        aria-label={strings.learn.sectionsAriaLabel}
+      >
         {sectionLabels.map((label, index) => {
           const isActive = index === activeTab;
           return (
@@ -44,10 +49,7 @@ export function LessonTabs({
             <h2>{sectionLabels[activeTab]}</h2>
             <div className={styles.placeholder}>
               <strong>{lesson.name}</strong>
-              <p>
-                This lesson is coming soon. Its structure is ready for original
-                articles, diagrams and Vestment YouTube videos.
-              </p>
+              <p>{strings.learn.comingSoonBody}</p>
             </div>
           </>
         )}

@@ -1,5 +1,9 @@
 import Link from "next/link";
-import { type ArticleSummary, introductionCardData } from "@/data/landing";
+import {
+  type ArticleSummary,
+  introductionCardData,
+  latestArticlesSectionData,
+} from "@/data/landing";
 import styles from "./LandingSections.module.css";
 
 interface LatestArticlesProps {
@@ -10,9 +14,13 @@ export function LatestArticles({ posts }: LatestArticlesProps) {
   return (
     <section className={styles.section} id="articles">
       <div className={styles.sectionHeading}>
-        <h2>Ideas worth spending time with.</h2>
-        <Link className={`text-link ${styles.sectionHeadingLink}`} href="/blog/">
-          All blogs <span aria-hidden="true">↗</span>
+        <h2>{latestArticlesSectionData.heading}</h2>
+        <Link
+          className={`text-link ${styles.sectionHeadingLink}`}
+          href={latestArticlesSectionData.allBlogsHref}
+        >
+          {latestArticlesSectionData.allBlogsLabel}{" "}
+          <span aria-hidden="true">↗</span>
         </Link>
       </div>
 
@@ -40,7 +48,7 @@ export function LatestArticles({ posts }: LatestArticlesProps) {
           </h3>
           <div className={styles.articleExcerpt}>{introductionCardData.excerpt}</div>
           <Link className="text-link" href={introductionCardData.href}>
-            {introductionCardData.ctaLabel}
+            {introductionCardData.ctaLabel} <span aria-hidden="true">→</span>
           </Link>
         </article>
       </div>
