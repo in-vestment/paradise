@@ -1,18 +1,236 @@
 .hero {
   max-width: 1440px;
+  width: 100%;
   margin: auto;
   background: #f7faff;
   overflow: hidden;
 }
 
-.desktopBanner img {
-  display: block;
+.desktopBanner {
+  position: relative;
   width: 100%;
-  height: auto;
+  aspect-ratio: 1440 / 520;
+  container-type: inline-size;
+  overflow: hidden;
+  background: #f5f9ff;
+}
+
+.desktopBackdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left 78%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.desktopWordmarkWrap {
+  position: absolute;
+  top: 4.5%;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+}
+
+.desktopStage {
+  position: absolute;
+  left: 24%;
+  right: 2.5%;
+  top: 26%;
+  bottom: 6%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.2cqw 16.9cqw;
+  align-items: center;
+  gap: 0;
+  z-index: 2;
+}
+
+.desktopFlow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65cqw;
+  min-width: 0;
+}
+
+.desktopCircle {
+  position: relative;
+  width: 9.3cqw;
+  height: 9.3cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #ffffff 68%, #f1f7ff 100%);
+  border: 1.5px solid #96baf8;
+  box-shadow:
+    0 0 2cqw rgba(85, 148, 255, 0.28),
+    0 0.35cqw 1.5cqw rgba(66, 133, 244, 0.17);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.desktopCircleIcon {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Per-illustration optical framing scaled cleanly for 9.3cqw circles with balanced gap above labels */
+.desktopIcon_earnings {
+  top: 0.46cqw;
+  width: 6.62cqw;
+  height: 6.62cqw;
+}
+
+.desktopIcon_expenses {
+  top: 0.24cqw;
+  width: 7.14cqw;
+  height: 7.14cqw;
+}
+
+.desktopIcon_savings {
+  top: 0.58cqw;
+  width: 6.57cqw;
+  height: 6.57cqw;
+}
+
+.desktopIcon_investments {
+  top: -0.35cqw;
+  width: 7.9cqw;
+  height: 7.9cqw;
+}
+
+.desktopCircleIcon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.desktopCircleLabel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.16cqw;
+  text-align: center;
+  z-index: 2;
+  font-size: 0.95cqw;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #122136;
+  white-space: nowrap;
+}
+
+.desktopArrow {
+  position: relative;
+  z-index: 3;
+  width: 2.1cqw;
+  height: 1.3cqw;
+  flex-shrink: 0;
+  color: var(--blue);
+  display: block;
+}
+
+.desktopBracketWrap {
+  width: 5.2cqw;
+  height: 23.8cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+}
+
+.desktopBracket {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.desktopGoals {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 0.95cqw;
+  height: 23.8cqw;
+  padding-left: 0.2cqw;
+}
+
+.desktopGoal {
+  display: flex;
+  align-items: center;
+  gap: 0.75cqw;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96) 55%,
+    rgba(241, 247, 255, 0.94) 100%
+  );
+  backdrop-filter: blur(8px);
+  border: 1.5px solid #96baf8;
+  border-radius: 3cqw 1.15cqw 1.15cqw 3cqw;
+  padding: 0.25cqw 0.85cqw 0.25cqw 0.25cqw;
+  box-shadow:
+    0 0 1.9cqw rgba(85, 148, 255, 0.24),
+    0 0.35cqw 1.5cqw rgba(66, 133, 244, 0.14);
+  min-width: 0;
+}
+
+.desktopGoalImg {
+  width: 4.65cqw;
+  height: 4.65cqw;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+  box-shadow: 0 0.2cqw 0.6cqw rgba(24, 40, 63, 0.12);
+}
+
+.desktopGoalLabel {
+  font-size: 1cqw;
+  line-height: 1.24;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .mobileBanner {
   display: none;
+}
+
+@media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .desktopCircleIcon img,
+  .desktopGoalImg {
+    animation: gentleBreathe 3.9s ease-in-out 2;
+  }
+
+  .desktopCircle:nth-of-type(2) .desktopCircleIcon img {
+    animation-delay: 0.12s;
+  }
+
+  .desktopCircle:nth-of-type(3) .desktopCircleIcon img {
+    animation-delay: 0.24s;
+  }
+
+  .desktopCircle:nth-of-type(4) .desktopCircleIcon img {
+    animation-delay: 0.36s;
+  }
+
+  .desktopGoal:nth-child(2) .desktopGoalImg {
+    animation-delay: 0.1s;
+  }
+
+  .desktopGoal:nth-child(3) .desktopGoalImg {
+    animation-delay: 0.2s;
+  }
+
+  .desktopGoal:nth-child(4) .desktopGoalImg {
+    animation-delay: 0.3s;
+  }
 }
 
 @media (max-width: 759px) {
@@ -22,38 +240,25 @@
 
   .mobileBanner {
     display: block;
-    padding: 30px 22px;
+    padding: 26px 18px 26px;
     background: radial-gradient(ellipse at top, #ffffff 8%, #eff5ff 98%);
   }
 
   .mobileLogo {
-    height: 129px;
+    min-height: 98px;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
-    padding-top: 7px;
-    max-width: 360px;
-    margin: auto;
-  }
-
-  .mobileLogo picture {
-    display: block;
-    width: 100%;
-    max-width: 330px;
-  }
-
-  .mobileBrandAnimation {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 888 / 204;
+    padding: 14px 0 4px;
+    margin: 0 -18px;
+    width: calc(100% + 36px);
   }
 
   .mobileFlow {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    max-width: 430px;
+    gap: 11px;
+    max-width: 380px;
     margin: auto;
     text-align: center;
   }
@@ -66,9 +271,9 @@
   .flowStep:not(:last-child)::after {
     content: "›";
     position: absolute;
-    right: -10px;
-    top: calc(50% - 28px);
-    font-size: 23px;
+    right: -9px;
+    top: calc(50% - 21px);
+    font-size: 18px;
     color: var(--blue);
   }
 
@@ -79,11 +284,16 @@
     object-fit: cover;
     border-radius: 50%;
     display: block;
+    background: #ffffff;
+    border: 1.5px solid #96baf8;
+    box-shadow:
+      0 0 14px rgba(85, 148, 255, 0.24),
+      0 4px 12px rgba(66, 133, 244, 0.14);
   }
 
   .flowStep > span {
     font-size: 11px;
-    margin-top: 9px;
+    margin-top: 6px;
     display: block;
     white-space: nowrap;
   }
@@ -91,85 +301,104 @@
   .flowDown {
     text-align: center;
     color: var(--blue);
-    font-size: 22px;
-    margin: 16px 0;
+    font-size: 20px;
+    line-height: 1.1;
+    margin: 4px 0 12px;
   }
 
   .mobileGoals {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 11px;
-    max-width: 430px;
+    gap: 10px;
+    max-width: 396px;
     margin: auto;
   }
 
   .mobileGoal {
     display: flex;
     align-items: center;
-    gap: 9px;
-    background: #fffffff0;
-    border-radius: 15px;
-    padding: 10px;
-    min-height: 76px;
+    gap: 8px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.97) 55%,
+      rgba(241, 247, 255, 0.95) 100%
+    );
+    border: 1.5px solid #96baf8;
+    box-shadow:
+      0 0 14px rgba(85, 148, 255, 0.22),
+      0 4px 12px rgba(66, 133, 244, 0.12);
+    border-radius: 14px;
+    padding: 8px 9px;
+    min-height: 66px;
   }
 
   .mobileGoal img {
-    width: 46px;
-    height: 46px;
+    width: 42px;
+    height: 42px;
     object-fit: cover;
     border-radius: 50%;
     flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(24, 40, 63, 0.12);
   }
 
   .mobileGoal span {
     font-size: 12px;
-    line-height: 1.4;
+    line-height: 1.32;
     font-weight: 500;
   }
+}
 
-  .motionReady .flowStep img,
-  .motionReady .mobileGoal img {
+@media (max-width: 759px) and (prefers-reduced-motion: no-preference) {
+  .flowStep img,
+  .mobileGoal img {
     animation: gentleBreathe 4s ease-in-out 2;
   }
 
-  .motionReady .flowStep:nth-child(2) img {
+  .flowStep:nth-child(2) img {
     animation-delay: 0.12s;
   }
 
-  .motionReady .flowStep:nth-child(3) img {
+  .flowStep:nth-child(3) img {
     animation-delay: 0.24s;
   }
 
-  .motionReady .flowStep:nth-child(4) img {
+  .flowStep:nth-child(4) img {
     animation-delay: 0.36s;
   }
 
-  .motionReady .mobileGoal:nth-child(2) img {
+  .mobileGoal:nth-child(2) img {
     animation-delay: 0.1s;
   }
 
-  .motionReady .mobileGoal:nth-child(3) img {
+  .mobileGoal:nth-child(3) img {
     animation-delay: 0.2s;
   }
 
-  .motionReady .mobileGoal:nth-child(4) img {
+  .mobileGoal:nth-child(4) img {
     animation-delay: 0.3s;
   }
 }
 
 @media (max-width: 359px) {
   .mobileBanner {
-    padding: 26px 14px;
+    padding: 20px 12px 24px;
+  }
+
+  .mobileLogo {
+    min-height: 84px;
+    margin: 0 -12px;
+    width: calc(100% + 24px);
   }
 
   .mobileGoal {
     gap: 6px;
-    padding: 8px;
+    padding: 6px 7px;
+    min-height: 56px;
   }
 
   .mobileGoal img {
-    width: 37px;
-    height: 37px;
+    width: 36px;
+    height: 36px;
   }
 
   .mobileGoal span {

@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { VestmentLogo } from "@/components/brand/VestmentLogo";
 import { headerNavItems } from "@/data/navigation";
-import { siteConfig } from "@/data/siteConfig";
 import styles from "./SiteHeader.module.css";
 
 const emptySubscribe = () => () => {};
@@ -84,9 +84,8 @@ export function SiteHeader() {
   return (
     <header ref={headerRef} className={styles.siteHeader}>
       <div className={styles.navShell}>
-        <Link className={styles.wordmark} href="/" aria-label="Vestment home">
-          {siteConfig.brandPrefix}
-          <span>{siteConfig.brandSuffix}</span>
+        <Link className={styles.brandLink} href="/" aria-label="Vestment home">
+          <VestmentLogo markSize={28} />
         </Link>
 
         <button

@@ -1,0 +1,362 @@
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  user-select: none;
+  overflow: hidden;
+}
+
+.desktop {
+  font-size: 5cqw;
+  --tagline-size: 0.29em;
+}
+
+.mobile {
+  font-size: clamp(28px, 8.6vw, 37px);
+  --tagline-size: 0.36em;
+}
+
+.stage {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.wordmarkRow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  transform: scale(1) translate3d(0, 0.2em, 0);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Only "vestment" occupies layout width so all beats share an exact center axis with the taglines */
+.baseAnchor {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.baseWord {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.markSlot {
+  position: absolute;
+  right: calc(100% + 0.04em);
+  top: 50%;
+  margin-top: -0.56em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.12em;
+  height: 1.12em;
+  transform: translate3d(0, 0.04em, 0);
+  will-change: transform, opacity, filter;
+}
+
+.markSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.prefixIn {
+  position: absolute;
+  right: 100%;
+  top: 0;
+  color: var(--blue);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.suffixGroup {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.suffixDot,
+.suffixIn {
+  display: inline-block;
+  color: var(--blue);
+  will-change: transform, opacity;
+}
+
+.taglineStack {
+  position: relative;
+  width: 100%;
+  height: 1.45em;
+  margin-top: 0.14em;
+  font-size: var(--tagline-size);
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  color: #557298;
+  text-align: center;
+  pointer-events: none;
+}
+
+.tagline {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate3d(-50%, 0, 0);
+  white-space: nowrap;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wordmarkRow {
+    animation: wordmarkSettle 9.8s linear 1 both;
+  }
+
+  .markSlot {
+    animation: markCycle 9.8s ease-in-out 1 both;
+  }
+
+  .suffixDot {
+    animation: dotCycle 9.8s ease-in-out 1 both;
+  }
+
+  .desktop .suffixIn {
+    animation:
+      suffixInMoveDesktop 9.8s linear 1 both,
+      suffixInFade 9.8s ease-in-out 1 both;
+  }
+
+  .desktop .prefixIn {
+    animation:
+      prefixInMoveDesktop 9.8s linear 1 both,
+      prefixInFade 9.8s ease-in-out 1 both;
+  }
+
+  .mobile .suffixIn {
+    animation:
+      suffixInMoveMobile 9.8s linear 1 both,
+      suffixInFade 9.8s ease-in-out 1 both;
+  }
+
+  .mobile .prefixIn {
+    animation:
+      prefixInMoveMobile 9.8s linear 1 both,
+      prefixInFade 9.8s ease-in-out 1 both;
+  }
+
+  .tagline1 {
+    animation: tagline1Cycle 9.8s ease-in-out 1 both;
+  }
+
+  .tagline2 {
+    animation: tagline2Cycle 9.8s ease-in-out 1 both;
+  }
+
+  .tagline3 {
+    animation: tagline3Cycle 9.8s ease-in-out 1 both;
+  }
+}
+
+/* Smooth single-curve transitions: 2.1s Beat 1 hold, gentle center-glide as "in" arrives, unbroken bloom 0.68 -> 1.0 */
+@keyframes wordmarkSettle {
+  0%,
+  49.2% {
+    transform: scale(0.68) translate3d(0, 0, 0);
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  54.6%,
+  80.7% {
+    transform: scale(0.68) translate3d(0.37em, 0, 0);
+    animation-timing-function: cubic-bezier(0.32, 0.04, 0.2, 1);
+  }
+  98.6%,
+  100% {
+    transform: scale(1) translate3d(0, 0.2em, 0);
+  }
+}
+
+@keyframes markCycle {
+  0%,
+  20.5% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0.04em, 0) scale(1);
+  }
+  24.2%,
+  81.2% {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translate3d(-0.08em, 0.04em, 0) scale(0.95);
+  }
+  85.2%,
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0.04em, 0) scale(1);
+  }
+}
+
+@keyframes dotCycle {
+  0%,
+  20.5% {
+    opacity: 1;
+  }
+  23.5%,
+  81.2% {
+    opacity: 0;
+  }
+  85.2%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Graceful 1.15s edge-to-edge sweeps; off-screen park before reset eliminates any 120Hz flash */
+@keyframes suffixInMoveDesktop {
+  0%,
+  22.8% {
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: cubic-bezier(0.28, 0.04, 0.65, 0.55);
+  }
+  34.9%,
+  38.5% {
+    transform: translate3d(14.5em, 0, 0);
+  }
+  39%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes prefixInMoveDesktop {
+  0%,
+  42% {
+    transform: translate3d(-14.5em, 0, 0);
+    animation-timing-function: cubic-bezier(0.18, 0.72, 0.28, 1);
+  }
+  53.3%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes suffixInMoveMobile {
+  0%,
+  22.8% {
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: cubic-bezier(0.28, 0.04, 0.65, 0.55);
+  }
+  34.9%,
+  38.5% {
+    transform: translate3d(10em, 0, 0);
+  }
+  39%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes prefixInMoveMobile {
+  0%,
+  42% {
+    transform: translate3d(-10em, 0, 0);
+    animation-timing-function: cubic-bezier(0.18, 0.72, 0.28, 1);
+  }
+  53.3%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes suffixInFade {
+  0%,
+  35.4% {
+    opacity: 1;
+  }
+  35.9%,
+  81.2% {
+    opacity: 0;
+  }
+  85.2%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes prefixInFade {
+  0%,
+  40.7% {
+    opacity: 0;
+  }
+  41.2%,
+  79.8% {
+    opacity: 1;
+  }
+  82.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes tagline1Cycle {
+  0%,
+  21.4% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+  24.6%,
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -0.14em, 0);
+  }
+}
+
+@keyframes tagline2Cycle {
+  0%,
+  24.1% {
+    opacity: 0;
+    transform: translate3d(-50%, 0.14em, 0);
+  }
+  26.8%,
+  51% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+  53.5%,
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -0.14em, 0);
+  }
+}
+
+@keyframes tagline3Cycle {
+  0%,
+  52.8% {
+    opacity: 0;
+    transform: translate3d(-50%, 0.14em, 0);
+  }
+  55.3%,
+  78.9% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+  81.6%,
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -0.14em, 0);
+  }
+}

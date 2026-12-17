@@ -9,6 +9,8 @@
   grid-template-columns: 1fr 1fr;
   gap: 80px;
   align-items: center;
+  padding-top: 36px;
+  padding-bottom: 56px;
 }
 
 .intro h1 {
@@ -18,6 +20,7 @@
 .introBody {
   color: var(--muted);
   font-size: 17px;
+  margin-bottom: 12px;
 }
 
 .exploreSection {
@@ -160,15 +163,23 @@
 
   .intro {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 12px;
+    padding: 24px 22px 36px;
+  }
+
+  .intro :global(.eyebrow) {
+    margin-bottom: 10px;
   }
 
   .intro h1 {
-    font-size: 35px;
+    font-size: clamp(28px, 7.6vw, 33px);
+    line-height: 1.14;
   }
 
   .introBody {
-    font-size: 15px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin-bottom: 6px;
   }
 
   .topicGrid {

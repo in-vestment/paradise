@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { VestmentLogo } from "@/components/brand/VestmentLogo";
 import { footerNavItems } from "@/data/navigation";
 import { siteConfig } from "@/data/siteConfig";
 import styles from "./SiteFooter.module.css";
@@ -9,9 +10,8 @@ export function SiteFooter() {
   return (
     <footer className={styles.siteFooter}>
       <div className={styles.footerTop}>
-        <Link className={styles.wordmark} href="/">
-          {siteConfig.brandPrefix}
-          <span>{siteConfig.brandSuffix}</span>
+        <Link className={styles.brandLink} href="/" aria-label="Vestment home">
+          <VestmentLogo markSize={26} />
         </Link>
 
         <nav aria-label="Footer navigation">
