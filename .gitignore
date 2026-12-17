@@ -1,3 +1,22 @@
+# OS files (macOS, Windows, Linux)
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+.env*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+
+# Legacy Jekyll build output (removed at Phase 5 cutover)
 _site/
 .sass-cache/
 .jekyll-cache/
