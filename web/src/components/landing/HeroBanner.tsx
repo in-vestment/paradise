@@ -79,7 +79,7 @@ export function HeroBanner() {
         >
           {mobileFlowSteps.map((step) => (
             <div key={step.id} className={styles.flowStep}>
-              <img src={step.image} alt="" width={240} height={240} />
+              <img src={step.image} alt="" width={1024} height={1024} />
               <span>{step.label}</span>
             </div>
           ))}
@@ -92,7 +92,7 @@ export function HeroBanner() {
         <div className={styles.mobileGoals}>
           {mobileGoals.map((goal) => (
             <div key={goal.id} className={styles.mobileGoal}>
-              <img src={goal.image} alt="" width={240} height={240} />
+              <img src={goal.image} alt="" width={1024} height={1024} />
               <span>
                 {goal.lines.map((line, index) => (
                   <Fragment key={line}>
