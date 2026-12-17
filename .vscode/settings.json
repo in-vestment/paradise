@@ -1,0 +1,14 @@
+{
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, tsconfig.json, tsconfig.tsbuildinfo, eslint.config.*, next.config.*, next-env.d.ts, .nvmrc"
+  },
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    "**/.next": true,
+    "**/out": true,
+    "**/node_modules": true,
+    "**/tsconfig.tsbuildinfo": true
+  }
+}
