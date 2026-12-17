@@ -4,7 +4,7 @@ export interface FlowStep {
   image: string;
 }
 
-export interface MobileGoal {
+export interface HeroGoal {
   id: string;
   lines: readonly string[];
   image: string;
@@ -31,22 +31,22 @@ export interface ArticleSummary {
 
 export const heroBannerData = {
   ariaLabel: "Investing supports the important parts of our lives",
-  desktopGif: "/images/desktop/vestment-banner-hd.gif",
-  desktopPoster: "/images/desktop/vestment-banner-poster.webp",
-  desktopAlt:
-    "Vestment: earnings flow through expenses, savings and investments to support vacations, a home, child education and marriage, and financial independence.",
-  mobileBrandOnce: "/images/mobile/mobile-brand-once.webp",
-  mobileBrandFinal: "/images/mobile/mobile-brand-final.webp",
+  desktopBackdrop: "/images/desktop/hero-backdrop.webp",
+  desktopBackdropWidth: 1344,
+  desktopBackdropHeight: 610,
+  flowAriaLabel: "Earnings, expenses, savings, then investments",
+  goalsAriaLabel:
+    "Life goals supported by investing: vacations and experiences, a home, child education and marriage, and financial independence",
 } as const;
 
-export const mobileFlowSteps: readonly FlowStep[] = [
+export const heroFlowSteps: readonly FlowStep[] = [
   { id: "earnings", label: "Earnings", image: "/images/mobile/earnings.webp" },
   { id: "expenses", label: "Expenses", image: "/images/mobile/expenses.webp" },
   { id: "savings", label: "Savings", image: "/images/mobile/savings.webp" },
   { id: "investments", label: "Investments", image: "/images/mobile/investments.webp" },
 ];
 
-export const mobileGoals: readonly MobileGoal[] = [
+export const heroGoals: readonly HeroGoal[] = [
   {
     id: "vacations",
     lines: ["Vacations &", "Experiences"],
