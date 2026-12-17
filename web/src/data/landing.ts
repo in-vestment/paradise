@@ -31,41 +31,41 @@ export interface ArticleSummary {
 
 export const heroBannerData = {
   ariaLabel: "Investing supports the important parts of our lives",
-  desktopGif: "/images/vestment-banner-hd.gif",
-  desktopPoster: "/images/vestment-banner-poster.webp",
+  desktopGif: "/images/desktop/vestment-banner-hd.gif",
+  desktopPoster: "/images/desktop/vestment-banner-poster.webp",
   desktopAlt:
     "Vestment: earnings flow through expenses, savings and investments to support vacations, a home, child education and marriage, and financial independence.",
-  mobileBrandOnce: "/images/mobile-brand-once.webp",
-  mobileBrandFinal: "/images/mobile-brand-final.webp",
+  mobileBrandOnce: "/images/mobile/mobile-brand-once.webp",
+  mobileBrandFinal: "/images/mobile/mobile-brand-final.webp",
 } as const;
 
 export const mobileFlowSteps: readonly FlowStep[] = [
-  { id: "earnings", label: "Earnings", image: "/images/earnings.webp" },
-  { id: "expenses", label: "Expenses", image: "/images/expenses.webp" },
-  { id: "savings", label: "Savings", image: "/images/savings.webp" },
-  { id: "investments", label: "Investments", image: "/images/investments.webp" },
+  { id: "earnings", label: "Earnings", image: "/images/mobile/earnings.webp" },
+  { id: "expenses", label: "Expenses", image: "/images/mobile/expenses.webp" },
+  { id: "savings", label: "Savings", image: "/images/mobile/savings.webp" },
+  { id: "investments", label: "Investments", image: "/images/mobile/investments.webp" },
 ];
 
 export const mobileGoals: readonly MobileGoal[] = [
   {
     id: "vacations",
     lines: ["Vacations &", "Experiences"],
-    image: "/images/vacations.webp",
+    image: "/images/mobile/vacations.webp",
   },
   {
     id: "home",
     lines: ["Home"],
-    image: "/images/home.webp",
+    image: "/images/mobile/home.webp",
   },
   {
     id: "education",
     lines: ["Child Education", "& Marriage"],
-    image: "/images/education.webp",
+    image: "/images/mobile/education.webp",
   },
   {
     id: "independence",
     lines: ["Financial", "Independence"],
-    image: "/images/independence.webp",
+    image: "/images/mobile/independence.webp",
   },
 ];
 
