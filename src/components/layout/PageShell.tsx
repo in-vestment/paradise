@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { SiteFooter } from "./SiteFooter";
-import { SiteHeader } from "./SiteHeader";
 
 interface PageShellProps {
   children: ReactNode;
@@ -15,7 +14,6 @@ export function PageShell({
 }: PageShellProps) {
   return (
     <>
-      <SiteHeader />
       <main id="main-content" className={fullBleed ? undefined : "page-content"}>
         {fullBleed ? children : <div className="wrapper">{children}</div>}
       </main>

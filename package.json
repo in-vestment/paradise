@@ -10,9 +10,11 @@
     "dev": "next dev",
     "build": "next build",
     "postbuild": "node scripts/postbuild-legacy-redirects.mjs",
+    "preview": "node scripts/preview-out.mjs",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "verify": "npm run lint && npm run typecheck && npm run build"
+    "verify:export": "node scripts/verify-export.mjs",
+    "verify": "npm run lint && npm run typecheck && npm run build && npm run verify:export"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

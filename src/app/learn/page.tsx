@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { LearnWorkspace } from "@/components/learn/LearnWorkspace";
 import { getLearnCurriculum } from "@/lib/learn";
 
@@ -17,10 +16,5 @@ export const metadata: Metadata = {
 export default function LearnPage() {
   const curriculum = getLearnCurriculum();
 
-  return (
-    <>
-      <SiteHeader />
-      <LearnWorkspace curriculum={curriculum} />
-    </>
-  );
+  return <LearnWorkspace curriculum={curriculum} />;
 }

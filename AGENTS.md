@@ -4,18 +4,20 @@
 
 - Website: https://vestment.in
 - Repository: https://github.com/in-vestment/paradise
-- Stack: Jekyll, GitHub Pages, HTML, CSS, JavaScript.
-- Production is deployed from the `main` branch.
+- Stack: Next.js (App Router, static export), React, TypeScript, CSS Modules, Markdown content.
+- Local development targets **Windows, macOS, and Ubuntu** natively using Node.js LTS (see `.nvmrc`).
+- Production is deployed from the `main` branch via GitHub Actions to GitHub Pages (with an AWS-ready static/API architecture).
 - Preserve existing website functionality and content.
 
 ## Architecture
 
-- Prefer existing Jekyll layouts and includes over duplicated markup.
+- Prefer shared layout components (`SiteHeader`, `SiteFooter`, `PageShell`, `ProseArticle`) and CSS Modules over duplicated markup or global styles.
+- Keep content separated from code: blog posts live in `content/posts/`, static pages in `content/pages/`, and Learn curriculum/lessons in `content/learn/`.
 - Maintain consistent navigation and branding across all pages.
 - Keep desktop and mobile experiences functional.
-- Preserve the homepage branding animation.
-- Preserve Learn lessons, navigation, sidebar search, and blog content.
-- Avoid introducing new frameworks or dependencies without approval.
+- Preserve the homepage branding animation and reduced-motion fallbacks.
+- Preserve Learn lessons, hash navigation (`#<lesson-id>`), sidebar search, tabs, mobile drawer, and blog/RSS content.
+- Avoid introducing unnecessary frameworks or dependencies without approval.
 
 ## Development Process
 
@@ -32,28 +34,28 @@
 - Keep changes small, focused, and reviewable.
 - Do not modify unrelated files.
 - Do not rewrite working functionality unnecessarily.
-- Do not alter domain, DNS, hosting, or deployment configuration without approval.
-- Do not modify `Gemfile.lock` unless explicitly requested.
+- Do not alter domain (`CNAME`, `public/CNAME`), DNS, hosting, or deployment configuration without approval.
+- Do not modify `package-lock.json` outside approved dependency work.
 - Preserve accessibility and responsive behavior.
 
 ## Testing
 
 For relevant changes:
 
-- Run `bundle exec jekyll build`.
+- Run `npm run verify` (runs `eslint`, `next typegen && tsc --noEmit`, `next build`, legacy redirects, and static export link/asset verification).
 - Run `git diff --check`.
-- Validate internal links and assets.
-- Test desktop and mobile layouts.
-- Check navigation, scrolling, anchors, and keyboard interactions.
+- Preview the static build locally with `npm run preview` (or `npm run dev`).
+- Test desktop and mobile layouts (`320, 390, 759, 760, 850, 851, 1024, 1440px`).
+- Check navigation, scrolling, anchors, reduced-motion, no-JS fallback, and keyboard interactions.
 - Test Learn-specific functionality when modifying Learn.
-- Check homepage animation when modifying shared styles or scripts.
+- Check homepage animation when modifying shared styles or hero components.
 - Report which tests passed, failed, or were not run.
 - Never claim a test passed unless it was executed.
 
 ## Git and GitHub Workflow
 
 - Start changes from an up-to-date `main`.
-- Use a descriptive feature branch.
+- Use a descriptive feature branch (`feat/`, `fix/`, `refactor/`, `docs/`, `chore/`).
 - Never commit directly to `main`.
 - Do not commit, push, create PRs, merge, delete branches,
   or deploy without explicit user approval.

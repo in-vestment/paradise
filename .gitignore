@@ -15,11 +15,3 @@ yarn-error.log*
 pnpm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
-
-# Legacy Jekyll build output (removed at Phase 5 cutover)
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
-.bundle/
-vendor/
