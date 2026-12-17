@@ -1,0 +1,192 @@
+.hero {
+  max-width: 1440px;
+  margin: auto;
+  background: #f7faff;
+  overflow: hidden;
+}
+
+.desktopBanner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mobileBanner {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .desktopBanner {
+    display: none;
+  }
+
+  .mobileBanner {
+    display: block;
+    padding: 30px 22px;
+    background: radial-gradient(ellipse at top, #ffffff 8%, #eff5ff 98%);
+  }
+
+  .mobileLogo {
+    height: 129px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 7px;
+    max-width: 360px;
+    margin: auto;
+  }
+
+  .mobileLogo picture {
+    display: block;
+    width: 100%;
+    max-width: 330px;
+  }
+
+  .mobileBrandAnimation {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 888 / 204;
+  }
+
+  .mobileFlow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 430px;
+    margin: auto;
+    text-align: center;
+  }
+
+  .flowStep {
+    position: relative;
+    min-width: 0;
+  }
+
+  .flowStep:not(:last-child)::after {
+    content: "›";
+    position: absolute;
+    right: -10px;
+    top: calc(50% - 28px);
+    font-size: 23px;
+    color: var(--blue);
+  }
+
+  .flowStep img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+  }
+
+  .flowStep > span {
+    font-size: 11px;
+    margin-top: 9px;
+    display: block;
+    white-space: nowrap;
+  }
+
+  .flowDown {
+    text-align: center;
+    color: var(--blue);
+    font-size: 22px;
+    margin: 16px 0;
+  }
+
+  .mobileGoals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    max-width: 430px;
+    margin: auto;
+  }
+
+  .mobileGoal {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #fffffff0;
+    border-radius: 15px;
+    padding: 10px;
+    min-height: 76px;
+  }
+
+  .mobileGoal img {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .mobileGoal span {
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  .motionReady .flowStep img,
+  .motionReady .mobileGoal img {
+    animation: gentleBreathe 4s ease-in-out 2;
+  }
+
+  .motionReady .flowStep:nth-child(2) img {
+    animation-delay: 0.12s;
+  }
+
+  .motionReady .flowStep:nth-child(3) img {
+    animation-delay: 0.24s;
+  }
+
+  .motionReady .flowStep:nth-child(4) img {
+    animation-delay: 0.36s;
+  }
+
+  .motionReady .mobileGoal:nth-child(2) img {
+    animation-delay: 0.1s;
+  }
+
+  .motionReady .mobileGoal:nth-child(3) img {
+    animation-delay: 0.2s;
+  }
+
+  .motionReady .mobileGoal:nth-child(4) img {
+    animation-delay: 0.3s;
+  }
+}
+
+@media (max-width: 359px) {
+  .mobileBanner {
+    padding: 26px 14px;
+  }
+
+  .mobileGoal {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .mobileGoal img {
+    width: 37px;
+    height: 37px;
+  }
+
+  .mobileGoal span {
+    font-size: 11px;
+  }
+
+  .flowStep > span {
+    font-size: 10px;
+  }
+}
+
+@keyframes gentleBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.025);
+  }
+}

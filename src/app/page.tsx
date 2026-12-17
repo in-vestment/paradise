@@ -1,10 +1,28 @@
+import type { Metadata } from "next";
+import { ExploreTopics } from "@/components/landing/ExploreTopics";
+import { HeroBanner } from "@/components/landing/HeroBanner";
+import { IntroSection } from "@/components/landing/IntroSection";
+import { LatestArticles } from "@/components/landing/LatestArticles";
+import { PerspectiveBanner } from "@/components/landing/PerspectiveBanner";
+import { PageShell } from "@/components/layout/PageShell";
+import { siteConfig } from "@/data/siteConfig";
+
+export const metadata: Metadata = {
+  title: `Home | ${siteConfig.name}`,
+  description: siteConfig.defaultDescription,
+  alternates: {
+    canonical: "/",
+  },
+};
+
 export default function HomePage() {
   return (
-    <main id="main-content" className="page-content">
-      <div className="wrapper">
-        <h1>vestment.in — Next.js Foundation</h1>
-        <p>Phase 1 scaffold verified. Full landing page will be migrated in Phase 2.</p>
-      </div>
-    </main>
+    <PageShell fullBleed>
+      <HeroBanner />
+      <IntroSection />
+      <ExploreTopics />
+      <LatestArticles posts={[]} />
+      <PerspectiveBanner />
+    </PageShell>
   );
 }
