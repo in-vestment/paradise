@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { VestmentLogo } from "@/components/brand/VestmentLogo";
 import { headerNavItems } from "@/data/navigation";
 import { strings } from "@/data/strings";
-import { subscribeViewportReset } from "@/lib/viewport";
+import { subscribeToWebView } from "@/lib/viewport";
 import styles from "./SiteHeader.module.css";
 
 const emptySubscribe = () => () => {};
@@ -68,8 +68,8 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen, closeMenu]);
 
-  // Reset mobile browser zoom and close mobile menu when rotating or crossing into web view.
-  useEffect(() => subscribeViewportReset(closeMenu), [closeMenu]);
+  // Close the mobile menu when switching to the web layout (resize or landscape rotation).
+  useEffect(() => subscribeToWebView(closeMenu), [closeMenu]);
 
   const currentPath = normalizePath(pathname ?? "/");
   const navClassName = [
