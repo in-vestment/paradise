@@ -12,6 +12,7 @@ export function AnimatedBrandWordmark({
   variant,
   className,
 }: AnimatedBrandWordmarkProps) {
+  const brandRest = siteConfig.brandPrefix.slice(1);
   const rootClass = [
     styles.root,
     variant === "desktop" ? styles.desktop : styles.mobile,
@@ -25,11 +26,11 @@ export function AnimatedBrandWordmark({
       <div className={styles.stage} aria-hidden="true">
         <div className={styles.wordmarkRow}>
           <span className={styles.baseAnchor}>
-            <span className={styles.markSlot}>
-              <VestmentMark size={48} className={styles.markSvg} />
-            </span>
             <span className={styles.prefixIn}>in</span>
-            <span className={styles.baseWord}>vestment</span>
+            <span className={styles.baseWord}>
+              <VestmentMark variant="inline" className={styles.inlineMark} />
+              {brandRest}
+            </span>
             <span className={styles.suffixGroup}>
               <span className={styles.suffixDot}>.</span>
               <span className={styles.suffixIn}>in</span>

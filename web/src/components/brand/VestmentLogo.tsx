@@ -5,36 +5,43 @@ import styles from "./VestmentLogo.module.css";
 
 interface VestmentLogoProps {
   variant?: "horizontal" | "detailed";
-  markSize?: number;
+  size?: "md" | "sm" | "inline";
+}
+
+function IntegratedWordmark({ className }: { className: string }) {
+  const brandInitial = siteConfig.brandPrefix.slice(0, 1);
+  const brandRest = siteConfig.brandPrefix.slice(1);
+
+  return (
+    <span className={className}>
+      <VestmentMark variant="inline" className={styles.inlineMark} />
+      <span className={styles.srOnly}>{brandInitial}</span>
+      {brandRest}
+      <span className={styles.suffix}>{siteConfig.brandSuffix}</span>
+    </span>
+  );
 }
 
 export function VestmentLogo({
   variant = "horizontal",
-  markSize = 28,
+  size = "md",
 }: VestmentLogoProps) {
   if (variant === "detailed") {
     return (
       <div className={styles.detailed}>
-        <div className={styles.detailedBadge}>
-          <VestmentMark size={40} className={styles.mark} />
-        </div>
-        <span className={styles.detailedWordmark}>
-          {siteConfig.brandPrefix}
-          <span>{siteConfig.brandSuffix}</span>
-        </span>
+        <IntegratedWordmark className={styles.detailedWordmark} />
         <span className={styles.divider} aria-hidden="true" />
         <p className={styles.tagline}>{strings.site.tagline}</p>
       </div>
     );
   }
 
-  return (
-    <span className={styles.horizontal}>
-      <VestmentMark size={markSize} className={styles.mark} />
-      <span className={styles.wordmark}>
-        {siteConfig.brandPrefix}
-        <span>{siteConfig.brandSuffix}</span>
-      </span>
-    </span>
-  );
+  const sizeClass =
+    size === "sm"
+      ? styles.wordmarkSm
+      : size === "inline"
+        ? styles.wordmarkInline
+        : styles.wordmark;
+
+  return <IntegratedWordmark className={sizeClass} />;
 }
