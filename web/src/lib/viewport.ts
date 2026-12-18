@@ -5,10 +5,11 @@ export const WEB_VIEW_MEDIA_QUERY =
 const BASE_VIEWPORT_CONTENT = "width=device-width, initial-scale=1";
 const RESET_VIEWPORT_CONTENT =
   "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1";
-const VIEWPORT_RESTORE_DELAY_MS = 300;
-const ROTATION_RECHECK_DELAY_MS = 600;
-const ROTATION_GUARD_DURATION_MS = 900;
+const VIEWPORT_RESTORE_DELAY_MS = 350;
+const ROTATION_CHECKPOINTS_MS = [150, 400, 750, 1150] as const;
+const ROTATION_GUARD_DURATION_MS = 1400;
 const USER_INPUT_WINDOW_MS = 1500;
+const TOUCH_SCROLL_THRESHOLD_PX = 12;
 const TOP_SNAP_THRESHOLD_PX = 64;
 
 function instantScrollTo(left: number, top: number): void {
@@ -24,34 +25,47 @@ function instantScrollTo(left: number, top: number): void {
 /**
  * Watches orientation and mobile/web breakpoint transitions.
  * Temporarily clamps the viewport meta scale to 1.0 so mobile browsers reset
- * any carried-over zoom on rotation, restores pinch-to-zoom after layout
- * settles, and guards against post-rotation browser scroll drift (which often
- * fires 350-700ms after orientationchange on iOS Safari / Android Chrome)
- * without fighting manual user scrolling.
+ * carried-over zoom on rotation, restores pinch-to-zoom after layout settles,
+ * and force-commits top scroll alignment across Chrome on iOS's collapsing top
+ * toolbar inset without fighting intentional user scroll gestures.
  */
 export function subscribeViewportReset(
   onEnterWebView: () => void,
 ): () => void {
   let restoreTimer: number | null = null;
-  let recheckTimer: number | null = null;
   let guardTimer: number | null = null;
+  let recheckTimers: number[] = [];
   let scrollFrame: number | null = null;
+  let nudgeFrame: number | null = null;
 
   let pinnedToTop = window.scrollY <= TOP_SNAP_THRESHOLD_PX;
   let lastUserInputAt = 0;
+  let touchStartY: number | null = null;
 
   const getViewportMeta = () =>
     document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
+
+  const cancelFrames = () => {
+    if (scrollFrame !== null) {
+      window.cancelAnimationFrame(scrollFrame);
+      scrollFrame = null;
+    }
+    if (nudgeFrame !== null) {
+      window.cancelAnimationFrame(nudgeFrame);
+      nudgeFrame = null;
+    }
+  };
 
   const stopRotationGuard = () => {
     if (guardTimer !== null) {
       window.clearTimeout(guardTimer);
       guardTimer = null;
     }
-    if (recheckTimer !== null) {
-      window.clearTimeout(recheckTimer);
-      recheckTimer = null;
+    for (const timer of recheckTimers) {
+      window.clearTimeout(timer);
     }
+    recheckTimers = [];
+    cancelFrames();
   };
 
   const normalizeScroll = () => {
@@ -86,10 +100,60 @@ export function subscribeViewportReset(
     });
   };
 
-  const onUserInput = () => {
+  // Nudge 1px -> 0px across one frame so Chrome on iOS's WKWebView
+  // FullscreenController dirties UIScrollView.contentOffset and snaps past its
+  // re-expanded top omnibox inset instead of treating scrollTo(0, 0) as a no-op.
+  const forceCommitTop = () => {
+    if (!pinnedToTop || guardTimer === null) {
+      return;
+    }
+
+    instantScrollTo(0, 1);
+    if (nudgeFrame !== null) {
+      window.cancelAnimationFrame(nudgeFrame);
+    }
+    nudgeFrame = window.requestAnimationFrame(() => {
+      nudgeFrame = null;
+      if (!pinnedToTop || guardTimer === null) {
+        return;
+      }
+      const root = document.documentElement;
+      const previousBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      root.scrollIntoView({ block: "start" });
+      root.style.scrollBehavior = previousBehavior;
+      instantScrollTo(0, 0);
+    });
+  };
+
+  const markUserScroll = () => {
     lastUserInputAt = Date.now();
-    // Never fight the user if they start scrolling manually right after rotating.
+    // Never fight intentional user scrolling right after rotating.
     stopRotationGuard();
+  };
+
+  const onTouchStart = (event: TouchEvent) => {
+    touchStartY = event.touches[0]?.clientY ?? null;
+  };
+
+  const onTouchMove = (event: TouchEvent) => {
+    if (touchStartY === null) {
+      return;
+    }
+    const currentY = event.touches[0]?.clientY ?? touchStartY;
+    if (Math.abs(currentY - touchStartY) > TOUCH_SCROLL_THRESHOLD_PX) {
+      markUserScroll();
+    }
+  };
+
+  const onTouchEnd = () => {
+    touchStartY = null;
+  };
+
+  const onClick = () => {
+    if (guardTimer === null) {
+      lastUserInputAt = Date.now();
+    }
   };
 
   const onScroll = () => {
@@ -137,12 +201,18 @@ export function subscribeViewportReset(
       guardTimer = null;
     }, ROTATION_GUARD_DURATION_MS);
 
-    recheckTimer = window.setTimeout(() => {
-      recheckTimer = null;
-      if (guardTimer !== null) {
-        scheduleScrollNormalize();
-      }
-    }, ROTATION_RECHECK_DELAY_MS);
+    recheckTimers = ROTATION_CHECKPOINTS_MS.map((delayMs) =>
+      window.setTimeout(() => {
+        if (guardTimer === null) {
+          return;
+        }
+        if (pinnedToTop && (delayMs === 400 || delayMs === 750 || window.scrollY > 0)) {
+          forceCommitTop();
+        } else {
+          scheduleScrollNormalize();
+        }
+      }, delayMs),
+    );
 
     scheduleScrollNormalize();
   };
@@ -165,10 +235,13 @@ export function subscribeViewportReset(
   const screenOrientation = window.screen?.orientation;
   const visualViewport = window.visualViewport;
 
-  window.addEventListener("touchstart", onUserInput, { passive: true });
-  window.addEventListener("wheel", onUserInput, { passive: true });
-  window.addEventListener("pointerdown", onUserInput, { passive: true });
-  window.addEventListener("keydown", onUserInput);
+  window.addEventListener("touchstart", onTouchStart, { passive: true });
+  window.addEventListener("touchmove", onTouchMove, { passive: true });
+  window.addEventListener("touchend", onTouchEnd, { passive: true });
+  window.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  window.addEventListener("wheel", markUserScroll, { passive: true });
+  window.addEventListener("keydown", markUserScroll);
+  window.addEventListener("click", onClick);
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onViewportSettleEvent, { passive: true });
   visualViewport?.addEventListener("resize", onViewportSettleEvent);
@@ -178,10 +251,13 @@ export function subscribeViewportReset(
   screenOrientation?.addEventListener("change", onOrientationChange);
 
   return () => {
-    window.removeEventListener("touchstart", onUserInput);
-    window.removeEventListener("wheel", onUserInput);
-    window.removeEventListener("pointerdown", onUserInput);
-    window.removeEventListener("keydown", onUserInput);
+    window.removeEventListener("touchstart", onTouchStart);
+    window.removeEventListener("touchmove", onTouchMove);
+    window.removeEventListener("touchend", onTouchEnd);
+    window.removeEventListener("touchcancel", onTouchEnd);
+    window.removeEventListener("wheel", markUserScroll);
+    window.removeEventListener("keydown", markUserScroll);
+    window.removeEventListener("click", onClick);
     window.removeEventListener("scroll", onScroll);
     window.removeEventListener("resize", onViewportSettleEvent);
     visualViewport?.removeEventListener("resize", onViewportSettleEvent);
@@ -190,9 +266,6 @@ export function subscribeViewportReset(
     window.removeEventListener("orientationchange", onOrientationChange);
     screenOrientation?.removeEventListener("change", onOrientationChange);
     stopRotationGuard();
-    if (scrollFrame !== null) {
-      window.cancelAnimationFrame(scrollFrame);
-    }
     if (restoreTimer !== null) {
       window.clearTimeout(restoreTimer);
       getViewportMeta()?.setAttribute("content", BASE_VIEWPORT_CONTENT);
