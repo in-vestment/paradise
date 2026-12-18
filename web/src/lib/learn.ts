@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { formatString, strings } from "@/data/strings";
 import { renderMarkdown } from "./markdown";
 
 const LEARN_DIR = path.join(process.cwd(), "content", "learn");
@@ -131,7 +132,9 @@ export function getLearnCurriculum(): LearnCurriculumData {
 
     for (const item of group.items) {
       const lessonPath = path.join(LESSONS_DIR, `${item.id}.md`);
-      let lead = `Explore ${item.name.toLowerCase()} through clear explanations, practical examples and videos. Full lesson coming soon.`;
+      let lead = formatString(strings.learn.fallbackLeadTemplate, {
+        topic: item.name.toLowerCase(),
+      });
       let video: LessonVideoConfig | null = null;
       let sectionsHtml: string[] | null = null;
 

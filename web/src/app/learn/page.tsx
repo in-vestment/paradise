@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { LearnWorkspace } from "@/components/learn/LearnWorkspace";
+import { siteConfig } from "@/data/siteConfig";
+import { strings } from "@/data/strings";
 import { getLearnCurriculum } from "@/lib/learn";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Learn | vestment.in",
+    absolute: `${strings.pages.learn.title} | ${siteConfig.brandDisplay}`,
   },
-  description:
-    "Learn investing through clear explanations, visuals and videos at vestment.in",
+  description: strings.pages.learn.description,
   alternates: {
     canonical: "/learn/",
   },

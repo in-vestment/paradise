@@ -1,3 +1,5 @@
+import { strings } from "./strings";
+
 export interface FlowStep {
   id: string;
   label: string;
@@ -30,106 +32,111 @@ export interface ArticleSummary {
 }
 
 export const heroBannerData = {
-  ariaLabel: "Investing supports the important parts of our lives",
+  ariaLabel: strings.landing.hero.ariaLabel,
   desktopBackdrop: "/images/desktop/hero-backdrop.webp",
   desktopBackdropWidth: 1344,
   desktopBackdropHeight: 610,
-  flowAriaLabel: "Earnings, expenses, savings, then investments",
-  goalsAriaLabel:
-    "Life goals supported by investing: vacations and experiences, a home, child education and marriage, and financial independence",
+  flowAriaLabel: strings.landing.hero.flowAriaLabel,
+  goalsAriaLabel: strings.landing.hero.goalsAriaLabel,
 } as const;
 
 export const heroFlowSteps: readonly FlowStep[] = [
-  { id: "earnings", label: "Earnings", image: "/images/mobile/earnings.webp" },
-  { id: "expenses", label: "Expenses", image: "/images/mobile/expenses.webp" },
-  { id: "savings", label: "Savings", image: "/images/mobile/savings.webp" },
-  { id: "investments", label: "Investments", image: "/images/mobile/investments.webp" },
+  { id: "earnings", label: strings.landing.hero.steps.earnings, image: "/images/mobile/earnings.webp" },
+  { id: "expenses", label: strings.landing.hero.steps.expenses, image: "/images/mobile/expenses.webp" },
+  { id: "savings", label: strings.landing.hero.steps.savings, image: "/images/mobile/savings.webp" },
+  { id: "investments", label: strings.landing.hero.steps.investments, image: "/images/mobile/investments.webp" },
 ];
 
 export const heroGoals: readonly HeroGoal[] = [
   {
     id: "vacations",
-    lines: ["Vacations &", "Experiences"],
+    lines: strings.landing.hero.goals.vacations,
     image: "/images/mobile/vacations.webp",
   },
   {
     id: "home",
-    lines: ["Home"],
+    lines: strings.landing.hero.goals.home,
     image: "/images/mobile/home.webp",
   },
   {
     id: "education",
-    lines: ["Child Education", "& Marriage"],
+    lines: strings.landing.hero.goals.education,
     image: "/images/mobile/education.webp",
   },
   {
     id: "independence",
-    lines: ["Financial", "Independence"],
+    lines: strings.landing.hero.goals.independence,
     image: "/images/mobile/independence.webp",
   },
 ];
 
 export const introSectionData = {
-  eyebrow: "Start with the bigger picture",
-  headingLines: ["Your life comes first.", "Investing follows."] as const,
-  body: "Everyday needs. A home. Your children’s future. The life you want to sustain. These are the reasons we earn, save, and invest.",
-  ctaLabel: "Where does investing fit in our lives?",
+  eyebrow: strings.landing.intro.eyebrow,
+  headingLines: strings.landing.intro.heading,
+  body: strings.landing.intro.body,
+  ctaLabel: strings.landing.intro.cta,
   ctaHref: "/start-here/",
+} as const;
+
+export const exploreSectionData = {
+  headingLines: strings.landing.explore.heading,
 } as const;
 
 export const exploreTopics: readonly ExploreTopic[] = [
   {
     id: "investing-basics",
     symbol: "↗",
-    title: "Investing basics",
-    summary: "Understand the ideas before the instruments.",
-    detail:
-      "Start with why you invest: the needs and responsibilities your money must support.",
-    linkLabel: "Start here →",
+    title: strings.landing.explore.topics.basics.title,
+    summary: strings.landing.explore.topics.basics.summary,
+    detail: strings.landing.explore.topics.basics.detail,
+    linkLabel: strings.landing.explore.topics.basics.link,
     linkHref: "/start-here/",
   },
   {
     id: "building-a-portfolio",
     symbol: "▤",
-    title: "Building a portfolio",
-    summary: "See how the pieces work together.",
-    detail:
-      "A portfolio brings your investments together. Begin by understanding what you need them to do.",
-    linkLabel: "Explore the blog →",
+    title: strings.landing.explore.topics.portfolio.title,
+    summary: strings.landing.explore.topics.portfolio.summary,
+    detail: strings.landing.explore.topics.portfolio.detail,
+    linkLabel: strings.landing.explore.topics.portfolio.link,
     linkHref: "/blog/",
   },
   {
     id: "financial-goals",
     symbol: "⚑",
-    title: "Financial goals",
-    summary: "Connect your money to what matters.",
-    detail:
-      "A home, education, experiences, and everyday life give your financial decisions a purpose.",
-    linkLabel: "See the bigger picture →",
+    title: strings.landing.explore.topics.goals.title,
+    summary: strings.landing.explore.topics.goals.summary,
+    detail: strings.landing.explore.topics.goals.detail,
+    linkLabel: strings.landing.explore.topics.goals.link,
     linkHref: "/start-here/",
   },
   {
     id: "understanding-risk",
     symbol: "◇",
-    title: "Understanding risk",
-    summary: "Make room for life’s uncertainties.",
-    detail:
-      "Income can stop unexpectedly. Planning starts with recognising that uncertainty.",
-    linkLabel: "Read the introduction →",
+    title: strings.landing.explore.topics.risk.title,
+    summary: strings.landing.explore.topics.risk.summary,
+    detail: strings.landing.explore.topics.risk.detail,
+    linkLabel: strings.landing.explore.topics.risk.link,
     linkHref: "/start-here/",
   },
 ];
 
+export const latestArticlesSectionData = {
+  heading: strings.landing.articles.heading,
+  allBlogsLabel: strings.landing.articles.allBlogsCta,
+  allBlogsHref: "/blog/",
+} as const;
+
 export const introductionCardData = {
-  eyebrow: "The bigger picture",
-  title: "Where does investing fit in our lives?",
-  excerpt: "The needs our earnings support—and why investing plays a crucial role.",
-  ctaLabel: "Read the introduction →",
+  eyebrow: strings.landing.introCard.eyebrow,
+  title: strings.landing.introCard.title,
+  excerpt: strings.landing.introCard.excerpt,
+  ctaLabel: strings.landing.introCard.cta,
   href: "/start-here/",
 } as const;
 
 export const perspectiveSectionData = {
-  eyebrow: "The Vestment perspective",
-  headingLines: ["Investing begins with the life", "your money needs to support."] as const,
-  body: "Clear ideas. Thoughtful decisions. A lifetime in view.",
+  eyebrow: strings.landing.perspective.eyebrow,
+  headingLines: strings.landing.perspective.heading,
+  body: strings.landing.perspective.body,
 } as const;

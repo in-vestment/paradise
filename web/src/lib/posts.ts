@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import type { ArticleSummary } from "@/data/landing";
+import { strings } from "@/data/strings";
 import { renderMarkdown } from "./markdown";
 
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
@@ -87,7 +88,7 @@ function resolveCategory(data: Record<string, unknown>): string {
   if (typeof raw === "string" && raw.trim().length > 0) {
     return raw.trim().replace(/-/g, " ");
   }
-  return "From the blog";
+  return strings.pages.blog.defaultCategory;
 }
 
 export function getAllPosts(): BlogPost[] {

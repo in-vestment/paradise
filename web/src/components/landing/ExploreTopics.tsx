@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { exploreTopics } from "@/data/landing";
+import { Fragment } from "react";
+import { exploreSectionData, exploreTopics } from "@/data/landing";
 import styles from "./LandingSections.module.css";
 
 export function ExploreTopics() {
@@ -7,8 +8,12 @@ export function ExploreTopics() {
     <section className={styles.exploreSection} id="explore">
       <div className={styles.section}>
         <h2>
-          A little clarity.
-          <br />A better place to begin.
+          {exploreSectionData.headingLines.map((line, index) => (
+            <Fragment key={line}>
+              {index > 0 && <br />}
+              {line}
+            </Fragment>
+          ))}
         </h2>
 
         <div className={styles.topicGrid}>
@@ -31,7 +36,7 @@ export function ExploreTopics() {
                   className={`text-link ${styles.topicDetailLink}`}
                   href={topic.linkHref}
                 >
-                  {topic.linkLabel}
+                  {topic.linkLabel} <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </details>

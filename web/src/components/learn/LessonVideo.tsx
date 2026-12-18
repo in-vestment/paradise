@@ -1,6 +1,8 @@
 "use client";
 
 import { Fragment, useState } from "react";
+import { siteConfig } from "@/data/siteConfig";
+import { strings } from "@/data/strings";
 import type { LessonVideoConfig } from "@/lib/learn";
 import styles from "./LearnWorkspace.module.css";
 
@@ -19,13 +21,15 @@ export function LessonVideo({ video }: LessonVideoProps) {
         {playing && video.youtubeId ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.youtubeId)}?autoplay=1`}
-            title={`${video.labelTitle} — Vestment`}
+            title={`${video.labelTitle} — ${siteConfig.copyrightOwner}`}
             allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
           />
         ) : (
           <div className={styles.videoInner}>
-            <div className={styles.smallBrand}>▥ vestment.in · Learn</div>
+            <div className={styles.smallBrand}>
+              ▥ {siteConfig.brandDisplay} · {strings.learn.video.brandLabel}
+            </div>
             <h2>
               {video.titleLines.map((line, index) => (
                 <Fragment key={line}>
@@ -56,7 +60,7 @@ export function LessonVideo({ video }: LessonVideoProps) {
           type="button"
           onClick={canPlay ? () => setPlaying(true) : undefined}
         >
-          {canPlay ? "Play lesson" : "Video coming soon"}
+          {canPlay ? strings.learn.video.playLesson : strings.learn.video.comingSoon}
         </button>
       </div>
     </>

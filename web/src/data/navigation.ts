@@ -1,4 +1,5 @@
 import { siteConfig } from "./siteConfig";
+import { strings } from "./strings";
 
 export interface NavItem {
   label: string;
@@ -7,16 +8,16 @@ export interface NavItem {
 }
 
 export const headerNavItems: readonly NavItem[] = [
-  { label: "Start here", href: "/start-here/" },
-  { label: "Explore", href: "/#explore" },
-  { label: "Blogs", href: "/blog/" },
-  { label: "Learn", href: "/learn/" },
-  { label: "About", href: "/about/" },
+  { label: strings.navigation.header.startHere, href: "/start-here/" },
+  { label: strings.navigation.header.explore, href: "/#explore" },
+  { label: strings.navigation.header.blogs, href: "/blog/" },
+  { label: strings.navigation.header.learn, href: "/learn/" },
+  { label: strings.navigation.header.about, href: "/about/" },
 ];
 
 export const footerNavItems: readonly NavItem[] = [
-  { label: "Blogs", href: "/blog/" },
-  { label: "About", href: "/about/" },
-  { label: "Contact", href: `mailto:${siteConfig.email}`, external: true },
-  { label: "RSS", href: "/feed.xml", external: true },
+  { label: strings.navigation.footer.blogs, href: "/blog/" },
+  { label: strings.navigation.footer.about, href: "/about/" },
+  { label: strings.navigation.footer.contact, href: `mailto:${siteConfig.email}`, external: true },
+  { label: strings.navigation.footer.rss, href: "/feed.xml", external: true },
 ];

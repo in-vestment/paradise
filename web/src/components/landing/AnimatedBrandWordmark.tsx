@@ -1,4 +1,6 @@
 import { VestmentMark } from "@/components/brand/VestmentMark";
+import { siteConfig } from "@/data/siteConfig";
+import { strings } from "@/data/strings";
 import styles from "./AnimatedBrandWordmark.module.css";
 
 export interface AnimatedBrandWordmarkProps {
@@ -19,7 +21,7 @@ export function AnimatedBrandWordmark({
     .join(" ");
 
   return (
-    <div className={rootClass} role="img" aria-label="vestment.in">
+    <div className={rootClass} role="img" aria-label={siteConfig.brandDisplay}>
       <div className={styles.stage} aria-hidden="true">
         <div className={styles.wordmarkRow}>
           <span className={styles.baseAnchor}>
@@ -37,13 +39,13 @@ export function AnimatedBrandWordmark({
 
         <div className={styles.taglineStack}>
           <span className={`${styles.tagline} ${styles.tagline1}`}>
-            Expertise needs Participation.
+            {strings.landing.hero.taglines[0]}
           </span>
           <span className={`${styles.tagline} ${styles.tagline2}`}>
-            You bring the IN.
+            {strings.landing.hero.taglines[1]}
           </span>
           <span className={`${styles.tagline} ${styles.tagline3}`}>
-            Together, we make it happen.
+            {strings.landing.hero.taglines[2]}
           </span>
         </div>
       </div>

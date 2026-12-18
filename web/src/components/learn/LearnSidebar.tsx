@@ -1,4 +1,5 @@
 import type { RefObject } from "react";
+import { strings } from "@/data/strings";
 import type { LearnGroup, LearnLesson } from "@/lib/learn";
 import styles from "./LearnWorkspace.module.css";
 
@@ -51,37 +52,34 @@ export function LearnSidebar({
     <aside
       id="sidebar"
       className={`${styles.sidebar}${drawerOpen ? ` ${styles.sidebarOpen}` : ""}`}
-      aria-label="Learn topics"
+      aria-label={strings.learn.sidebarAriaLabel}
     >
       <button
         className={styles.closeButton}
         type="button"
-        aria-label="Close topics"
+        aria-label={strings.learn.closeTopicsAriaLabel}
         onClick={onCloseDrawer}
       >
         ×
       </button>
 
-      <h2>Learn</h2>
-      <p className={styles.sidebarIntro}>
-        A structured library to help you understand investing better — through
-        clear explanations, visuals, and videos.
-      </p>
+      <h2>{strings.learn.heading}</h2>
+      <p className={styles.sidebarIntro}>{strings.learn.sidebarIntro}</p>
 
       <input
         ref={searchInputRef}
         id="sideSearch"
         className={styles.search}
         type="search"
-        aria-label="Search topics"
-        placeholder="⌕ Search topics…"
+        aria-label={strings.learn.searchAriaLabel}
+        placeholder={`⌕ ${strings.learn.searchPlaceholder}`}
         value={searchQuery}
         onChange={(event) => onSearchChange(event.target.value)}
       />
 
       <div>
         {filteredGroups.length === 0 ? (
-          <p className={styles.empty}>No matching lessons.</p>
+          <p className={styles.empty}>{strings.learn.emptySearch}</p>
         ) : (
           filteredGroups.map((group) => (
             <div key={group.name}>

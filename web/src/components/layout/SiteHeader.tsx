@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { VestmentLogo } from "@/components/brand/VestmentLogo";
 import { headerNavItems } from "@/data/navigation";
+import { strings } from "@/data/strings";
 import styles from "./SiteHeader.module.css";
 
 const emptySubscribe = () => () => {};
@@ -84,7 +85,11 @@ export function SiteHeader() {
   return (
     <header ref={headerRef} className={styles.siteHeader}>
       <div className={styles.navShell}>
-        <Link className={styles.brandLink} href="/" aria-label="Vestment home">
+        <Link
+          className={styles.brandLink}
+          href="/"
+          aria-label={strings.a11y.homeLink}
+        >
           <VestmentLogo markSize={28} />
         </Link>
 
@@ -92,7 +97,9 @@ export function SiteHeader() {
           ref={toggleRef}
           className={styles.menuToggle}
           type="button"
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-label={
+            menuOpen ? strings.a11y.closeNavigation : strings.a11y.openNavigation
+          }
           aria-expanded={menuOpen}
           aria-controls="site-navigation"
           hidden={!jsReady}
@@ -102,7 +109,11 @@ export function SiteHeader() {
           <span />
         </button>
 
-        <nav id="site-navigation" className={navClassName} aria-label="Main navigation">
+        <nav
+          id="site-navigation"
+          className={navClassName}
+          aria-label={strings.a11y.mainNavigation}
+        >
           {headerNavItems.map((item) => {
             const isCurrent = !item.href.includes("#") && currentPath === normalizePath(item.href);
             return (
