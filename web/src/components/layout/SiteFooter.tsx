@@ -16,7 +16,7 @@ export function SiteFooter() {
           href="/"
           aria-label={strings.a11y.homeLink}
         >
-          <VestmentLogo markSize={26} />
+          <VestmentLogo size="sm" />
         </Link>
 
         <nav aria-label={strings.a11y.footerNavigation}>

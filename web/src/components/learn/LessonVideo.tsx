@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useState } from "react";
+import { VestmentLogo } from "@/components/brand/VestmentLogo";
 import { siteConfig } from "@/data/siteConfig";
 import { strings } from "@/data/strings";
 import type { LessonVideoConfig } from "@/lib/learn";
@@ -28,7 +29,9 @@ export function LessonVideo({ video }: LessonVideoProps) {
         ) : (
           <div className={styles.videoInner}>
             <div className={styles.smallBrand}>
-              ▥ {siteConfig.brandDisplay} · {strings.learn.video.brandLabel}
+              <VestmentLogo size="inline" />
+              <span aria-hidden="true"> · </span>
+              <span>{strings.learn.video.brandLabel}</span>
             </div>
             <h2>
               {video.titleLines.map((line, index) => (

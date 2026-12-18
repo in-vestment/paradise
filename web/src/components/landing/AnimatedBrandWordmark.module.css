@@ -3,6 +3,7 @@
   align-items: center;
   justify-content: center;
   width: 100%;
+  padding-top: 0.08em;
   user-select: none;
   overflow: hidden;
 }
@@ -33,12 +34,12 @@
   line-height: 1.08;
   letter-spacing: -0.03em;
   color: var(--ink);
-  transform: scale(1) translate3d(0, 0.2em, 0);
+  transform: scale(1) translate3d(-0.45em, 0.2em, 0);
   transform-origin: center center;
   will-change: transform;
 }
 
-/* Only "vestment" occupies layout width so all beats share an exact center axis with the taglines */
+/* Only "[v]estment" occupies layout width so each beat stays centered above the taglines */
 .baseAnchor {
   position: relative;
   display: inline-flex;
@@ -50,29 +51,17 @@
   white-space: nowrap;
 }
 
-.markSlot {
-  position: absolute;
-  right: calc(100% + 0.04em);
-  top: 50%;
-  margin-top: -0.56em;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.12em;
-  height: 1.12em;
-  transform: translate3d(0, 0.04em, 0);
-  will-change: transform, opacity, filter;
-}
-
-.markSvg {
-  display: block;
-  width: 100%;
-  height: 100%;
+.inlineMark {
+  display: inline-block;
+  width: 0.695em;
+  height: 0.815em;
+  vertical-align: -0.015em;
+  margin-right: -0.09em;
 }
 
 .prefixIn {
   position: absolute;
-  right: 100%;
+  right: calc(100% + 0.025em);
   top: 0;
   color: var(--blue);
   opacity: 0;
@@ -126,10 +115,6 @@
     animation: wordmarkSettle 9.8s linear 1 both;
   }
 
-  .markSlot {
-    animation: markCycle 9.8s ease-in-out 1 both;
-  }
-
   .suffixDot {
     animation: dotCycle 9.8s ease-in-out 1 both;
   }
@@ -171,42 +156,26 @@
   }
 }
 
-/* Smooth single-curve transitions: 2.1s Beat 1 hold, gentle center-glide as "in" arrives, unbroken bloom 0.68 -> 1.0 */
+/* Smooth single-curve transitions keeping vestment.in, vestment, and investment optically centered */
 @keyframes wordmarkSettle {
   0%,
+  22% {
+    transform: scale(0.68) translate3d(-0.45em, 0, 0);
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  34%,
   49.2% {
     transform: scale(0.68) translate3d(0, 0, 0);
     animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
   }
   54.6%,
   80.7% {
-    transform: scale(0.68) translate3d(0.37em, 0, 0);
+    transform: scale(0.68) translate3d(0.35em, 0, 0);
     animation-timing-function: cubic-bezier(0.32, 0.04, 0.2, 1);
   }
   98.6%,
   100% {
-    transform: scale(1) translate3d(0, 0.2em, 0);
-  }
-}
-
-@keyframes markCycle {
-  0%,
-  20.5% {
-    opacity: 1;
-    filter: blur(0);
-    transform: translate3d(0, 0.04em, 0) scale(1);
-  }
-  24.2%,
-  81.2% {
-    opacity: 0;
-    filter: blur(3px);
-    transform: translate3d(-0.08em, 0.04em, 0) scale(0.95);
-  }
-  85.2%,
-  100% {
-    opacity: 1;
-    filter: blur(0);
-    transform: translate3d(0, 0.04em, 0) scale(1);
+    transform: scale(1) translate3d(-0.45em, 0.2em, 0);
   }
 }
 

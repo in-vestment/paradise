@@ -90,7 +90,7 @@ export function SiteHeader() {
           href="/"
           aria-label={strings.a11y.homeLink}
         >
-          <VestmentLogo markSize={28} />
+          <VestmentLogo />
         </Link>
 
         <button
