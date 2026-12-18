@@ -1,7 +1,7 @@
 .siteFooter {
   max-width: var(--page);
   margin: auto;
-  padding: 36px;
+  padding: clamp(28px, 3vw, 36px) clamp(24px, 3vw, 36px);
 }
 
 .footerTop {
@@ -45,7 +45,8 @@
   color: var(--muted);
 }
 
-@media (max-width: 759px) {
+/* Mobile portrait & ultra-narrow viewports (landscape phones >= 540px keep single-row web footer) */
+@media (max-width: 759px) and (orientation: portrait), (max-width: 539px) {
   .siteFooter {
     padding: 32px 24px;
   }

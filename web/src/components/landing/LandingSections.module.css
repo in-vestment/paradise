@@ -1,13 +1,13 @@
 .section {
   max-width: var(--page);
   margin: auto;
-  padding: 72px 36px;
+  padding: clamp(44px, 5vw, 72px) clamp(24px, 3vw, 36px);
 }
 
 .intro {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 80px;
+  gap: clamp(28px, 5.6vw, 80px);
   align-items: center;
   padding-top: 36px;
   padding-bottom: 56px;
@@ -30,7 +30,7 @@
 .topicGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  gap: clamp(12px, 1.5vw, 18px);
   align-items: start;
 }
 
@@ -38,7 +38,7 @@
   position: relative;
   background: #ffffff;
   border-radius: 20px;
-  padding: 26px 22px;
+  padding: clamp(18px, 2vw, 26px) clamp(14px, 1.8vw, 22px);
   transition: box-shadow 0.25s, transform 0.25s;
 }
 
@@ -64,13 +64,13 @@
 }
 
 .topic h3 {
-  font-size: 19px;
+  font-size: clamp(15px, 1.5vw, 19px);
   letter-spacing: -0.02em;
   margin: 22px 0 10px;
 }
 
 .topic p {
-  font-size: 14px;
+  font-size: clamp(12.5px, 1.15vw, 14px);
   line-height: 1.6;
   color: var(--muted);
   margin: 0;
@@ -142,7 +142,7 @@
 .perspective {
   text-align: center;
   background: #f0f5fd;
-  padding: 76px 24px;
+  padding: clamp(46px, 5.5vw, 76px) 24px;
 }
 
 .perspective h2 {
@@ -156,7 +156,8 @@
   margin: 0;
 }
 
-@media (max-width: 759px) {
+/* Mobile portrait & ultra-narrow viewports (landscape phones >= 540px use web layout above) */
+@media (max-width: 759px) and (orientation: portrait), (max-width: 539px) {
   .section {
     padding: 44px 24px;
   }

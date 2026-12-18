@@ -9,12 +9,12 @@
 .navShell {
   max-width: var(--page);
   margin: auto;
-  min-height: 76px;
-  padding: 0 28px;
+  min-height: clamp(56px, 7vw, 76px);
+  padding: 0 clamp(18px, 2.5vw, 28px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: clamp(16px, 2.2vw, 24px);
 }
 
 .brandLink {
@@ -29,7 +29,7 @@
 
 .nav {
   display: flex;
-  gap: 30px;
+  gap: clamp(16px, 2.5vw, 30px);
 }
 
 .nav a {
@@ -70,7 +70,8 @@
   transform: translateY(-3.25px) rotate(-45deg);
 }
 
-@media (max-width: 759px) {
+/* Mobile portrait & ultra-narrow viewports (landscape phones >= 540px keep horizontal web nav) */
+@media (max-width: 759px) and (orientation: portrait), (max-width: 539px) {
   .navShell {
     min-height: 66px;
     padding: 0 22px;

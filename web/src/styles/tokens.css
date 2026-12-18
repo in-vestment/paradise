@@ -6,11 +6,12 @@
   --wash: #f6f8fb;
   --line: #e4eaf1;
   --page: 1140px;
-  --header-bar-height: 77px;
+  --header-bar-height: clamp(57px, 7vw, 77px);
   --header-height: var(--header-bar-height);
 }
 
-@media (max-width: 759px) {
+/* Mobile portrait & ultra-narrow viewports (landscape phones >= 540px use web view) */
+@media (max-width: 759px) and (orientation: portrait), (max-width: 539px) {
   :root {
     --header-bar-height: 67px;
   }

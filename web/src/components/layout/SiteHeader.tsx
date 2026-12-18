@@ -10,6 +10,10 @@ import styles from "./SiteHeader.module.css";
 
 const emptySubscribe = () => () => {};
 
+// Keep in sync with mobile/web media queries in SiteHeader.module.css and HeroBanner.module.css.
+const WEB_VIEW_MEDIA_QUERY =
+  "(min-width: 760px), (min-width: 540px) and (orientation: landscape)";
+
 function normalizePath(path: string): string {
   if (!path || path === "/") {
     return "/";
@@ -54,7 +58,7 @@ export function SiteHeader() {
     return () => observer.disconnect();
   }, []);
 
-  // Close mobile menu on Escape (returning focus to toggle) or resize above mobile breakpoint.
+  // Close mobile menu on Escape (returning focus to toggle) or when entering web view (including landscape rotation).
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape" && menuOpen) {
@@ -63,14 +67,18 @@ export function SiteHeader() {
       }
     };
 
-    const desktopMedia = window.matchMedia("(min-width: 760px)");
-    const onDesktopChange = () => closeMenu();
+    const webViewMedia = window.matchMedia(WEB_VIEW_MEDIA_QUERY);
+    const onWebViewChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        closeMenu();
+      }
+    };
 
     document.addEventListener("keydown", onKeyDown);
-    desktopMedia.addEventListener("change", onDesktopChange);
+    webViewMedia.addEventListener("change", onWebViewChange);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      desktopMedia.removeEventListener("change", onDesktopChange);
+      webViewMedia.removeEventListener("change", onWebViewChange);
     };
   }, [menuOpen, closeMenu]);
 

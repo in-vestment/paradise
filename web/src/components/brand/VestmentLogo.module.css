@@ -11,11 +11,11 @@
 }
 
 .wordmark {
-  font-size: 24px;
+  font-size: clamp(22px, 2.2vw, 24px);
 }
 
 .wordmarkSm {
-  font-size: 22px;
+  font-size: clamp(20px, 2vw, 22px);
 }
 
 .wordmarkInline {
@@ -84,14 +84,4 @@
 
 .taglineDark {
   color: #94a3b8;
-}
-
-@media (max-width: 759px) {
-  .wordmark {
-    font-size: 22px;
-  }
-
-  .wordmarkSm {
-    font-size: 20px;
-  }
 }
