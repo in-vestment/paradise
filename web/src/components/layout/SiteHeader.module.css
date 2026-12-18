@@ -36,6 +36,7 @@
   color: var(--ink);
   font-size: 14px;
   min-height: 44px;
+  white-space: nowrap;
   display: flex;
   align-items: center;
 }

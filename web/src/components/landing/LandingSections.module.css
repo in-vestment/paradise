@@ -6,7 +6,7 @@
 
 .intro {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(28px, 5.6vw, 80px);
   align-items: center;
   padding-top: 36px;
@@ -36,6 +36,8 @@
 
 .topic {
   position: relative;
+  min-width: 0;
+  overflow-wrap: break-word;
   background: #ffffff;
   border-radius: 20px;
   padding: clamp(18px, 2vw, 26px) clamp(14px, 1.8vw, 22px);
@@ -154,6 +156,12 @@
 .perspectiveBody {
   color: var(--muted);
   margin: 0;
+}
+
+@media (max-width: 659px) {
+  .topicGrid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 /* Mobile portrait & ultra-narrow viewports (landscape phones >= 540px use web layout above) */

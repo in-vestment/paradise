@@ -6,13 +6,10 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { VestmentLogo } from "@/components/brand/VestmentLogo";
 import { headerNavItems } from "@/data/navigation";
 import { strings } from "@/data/strings";
+import { subscribeViewportReset } from "@/lib/viewport";
 import styles from "./SiteHeader.module.css";
 
 const emptySubscribe = () => () => {};
-
-// Keep in sync with mobile/web media queries in SiteHeader.module.css and HeroBanner.module.css.
-const WEB_VIEW_MEDIA_QUERY =
-  "(min-width: 760px), (min-width: 540px) and (orientation: landscape)";
 
 function normalizePath(path: string): string {
   if (!path || path === "/") {
@@ -58,7 +55,7 @@ export function SiteHeader() {
     return () => observer.disconnect();
   }, []);
 
-  // Close mobile menu on Escape (returning focus to toggle) or when entering web view (including landscape rotation).
+  // Close mobile menu on Escape and return focus to the toggle button.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape" && menuOpen) {
@@ -67,20 +64,12 @@ export function SiteHeader() {
       }
     };
 
-    const webViewMedia = window.matchMedia(WEB_VIEW_MEDIA_QUERY);
-    const onWebViewChange = (event: MediaQueryListEvent) => {
-      if (event.matches) {
-        closeMenu();
-      }
-    };
-
     document.addEventListener("keydown", onKeyDown);
-    webViewMedia.addEventListener("change", onWebViewChange);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      webViewMedia.removeEventListener("change", onWebViewChange);
-    };
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen, closeMenu]);
+
+  // Reset mobile browser zoom and close mobile menu when rotating or crossing into web view.
+  useEffect(() => subscribeViewportReset(closeMenu), [closeMenu]);
 
   const currentPath = normalizePath(pathname ?? "/");
   const navClassName = [
