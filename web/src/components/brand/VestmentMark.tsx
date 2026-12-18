@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 export interface VestmentMarkProps {
   size?: number;
   tone?: "light" | "dark" | "onBrand";
@@ -8,18 +10,24 @@ export interface VestmentMarkProps {
 const MARK_COLORS = {
   light: {
     ink: "#18283f",
-    leaf: "#2769ef",
-    vein: "#ffffff",
+    leafStart: "#00855a",
+    leafEnd: "#00a672",
+    vein: "#a4f3d3",
+    veinOpacity: 0.92,
   },
   dark: {
     ink: "#f8fafc",
-    leaf: "#5b93ff",
-    vein: "#0e1a2b",
+    leafStart: "#00855a",
+    leafEnd: "#00a672",
+    vein: "#a4f3d3",
+    veinOpacity: 0.92,
   },
   onBrand: {
     ink: "#ffffff",
-    leaf: "#bfdbfe",
-    vein: "#2769ef",
+    leafStart: "#6ee7b7",
+    leafEnd: "#a7f3d0",
+    vein: "#065f46",
+    veinOpacity: 0.72,
   },
 } as const;
 
@@ -29,6 +37,7 @@ export function VestmentMark({
   variant = "standalone",
   className,
 }: VestmentMarkProps) {
+  const gradId = useId();
   const colors = MARK_COLORS[tone];
   const isInline = variant === "inline";
   const resolvedSize = isInline ? size : (size ?? 28);
@@ -37,26 +46,37 @@ export function VestmentMark({
     <svg
       width={resolvedSize}
       height={resolvedSize}
-      viewBox={isInline ? "6.6 2.0 35.9 42.1" : "0 0 48 48"}
+      viewBox={isInline ? "5.0 3.8 38.1 40.4" : "0 0 48 48"}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
       className={className}
     >
+      <defs>
+        <linearGradient
+          id={gradId}
+          x1="19.5"
+          y1="44.0"
+          x2="42.9"
+          y2="4.0"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor={colors.leafStart} />
+          <stop offset="100%" stopColor={colors.leafEnd} />
+        </linearGradient>
+      </defs>
       <path
-        d="M7.2 18.4L17.0 42.6C17.7 44.3 20.1 44.3 20.8 42.6L22.0 39.8L13.8 18.4C13.2 16.9 11.7 16.0 10.1 16.0H8.8C7.5 16.0 6.7 17.2 7.2 18.4Z"
+        d="M5.1 15.74H10.97L18.7 37.4L20.15 44.0H15.38L5.1 15.74Z"
         fill={colors.ink}
       />
       <path
-        d="M18.8 40.8C19.6 22.8 28.2 8.2 42.2 2.2C42.0 17.8 34.4 31.8 20.5 41.6L18.8 40.8Z"
-        fill={colors.leaf}
+        d="M20.15 44.0C18.2 37.8 17.9 31.2 19.8 24.5C21.2 19.2 23.0 15.2 26.8 11.3C31.4 7.3 37.2 4.6 42.9 4.0C38.8 8.8 37.4 15.6 35.2 24.4C33.0 28.2 28.4 33.2 22.0 35.6C20.8 37.6 20.5 40.8 20.15 44.0Z"
+        fill={`url(#${gradId})`}
       />
       <path
-        d="M21.4 37.6C27.6 25.8 33.4 16.4 38.6 8.4"
-        stroke={colors.vein}
-        strokeWidth="2.1"
-        strokeLinecap="round"
-        strokeOpacity="0.76"
+        d="M20.15 43.9C20.4 36.2 21.8 29.0 24.6 22.6C27.2 17.0 30.6 13.0 34.2 10.6C31.0 13.8 28.2 18.2 26.1 23.6C23.4 30.2 21.8 36.8 20.65 43.9Z"
+        fill={colors.vein}
+        fillOpacity={colors.veinOpacity}
       />
     </svg>
   );

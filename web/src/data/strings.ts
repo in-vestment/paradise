@@ -52,7 +52,7 @@ export const strings = {
       goalsAriaLabel:
         "Life goals supported by investing: vacations and experiences, a home, child education and marriage, and financial independence",
       taglines: [
-        "Expertise needs Participation.",
+        "Expertise meets Participation.",
         "You bring the IN.",
         "Together, we make it happen.",
       ],
