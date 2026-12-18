@@ -26,14 +26,22 @@
 
 .inlineMark {
   display: inline-block;
-  width: 0.695em;
-  height: 0.815em;
-  vertical-align: -0.015em;
-  margin-right: -0.09em;
+  width: 0.694em;
+  height: 0.736em;
+  vertical-align: -0.004em;
+  margin-right: -0.135em;
 }
 
 .suffix {
   color: var(--blue);
+}
+
+.toneDark {
+  color: #f8fafc;
+}
+
+.toneDark .suffix {
+  color: #5b93ff;
 }
 
 .srOnly {
@@ -72,6 +80,10 @@
   margin: 0;
   font-size: 13px;
   color: var(--muted);
+}
+
+.taglineDark {
+  color: #94a3b8;
 }
 
 @media (max-width: 759px) {
